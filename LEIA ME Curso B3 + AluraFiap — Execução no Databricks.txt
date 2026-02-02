@@ -1,0 +1,56 @@
+Curso B3 + Alura/Fiap — Execução no Databricks
+
+Este repositório contém os notebooks práticos do curso. A execução é sequencial, pois cada etapa gera dados usados na próxima.
+
+- Pré‑requisitos
+- Workspace Databricks ativo
+- Cluster com Python 3.x e Spark 3.x
+- Databricks Runtime ML (recomendado)
+- Bibliotecas: pandas, matplotlib, scikit-learn
+
+Se não estiver usando Runtime ML, instale as libs em Cluster > Libraries.
+
+- Estrutura esperada
+Coloque todos os notebooks na mesma pasta do Databricks.
+Exemplo: /Workspace/Users/<user>/b3-curso/
+
+- Ordem de execução (obrigatória)
+1. **01_gerar_bases**
+   - Gera cadastro, posição e transacional
+   - Cria views temporárias
+   - Salva dados em BASE_DIR
+
+2. **02_analise_dados**
+   - Qualidade: completude, unicidade, consistência, frescor e outliers
+
+3. **03_engenharia**
+   - Sanitização (silver)
+   - Join temporal + métrricas (gold)
+   - Reconciliação (auditoria)
+   - Validação de particionamento e frescor (FinOps)
+
+4. **04_tuning**
+   - Broadcast vs Shuffle
+   - EXPLAIN
+   - Cache
+   - Localidade (cluster/sort)
+   - Partition pruning
+
+5. **05_ml**
+   - Feature Store SQL
+   - K‑Means
+   - Perfil de clusters
+   - Viés geográfico + heatmap
+
+## Paths padrão
+No Databricks:
+BASE_DIR = "/FileStore/tables/b3_real"Em ambiente local:
+BASE_DIR = "data/b3_real"## Saídas esperadas
+- Bases criadas em BASE_DIR
+- Tabelas cadastro_silver e posicao_gold
+- Relatório auditoria_divergencias
+- Métricas e gráficos exibidos em tela
+
+## Troubleshooting
+- Erro de biblioteca: instale pandas, matplotlib e scikit-learn no cluster.
+- Erro de path: confirme o BASE_DIR no notebook.
